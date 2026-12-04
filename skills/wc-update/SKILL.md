@@ -45,9 +45,11 @@ metadata:
 
    脚本把 `wc-content-prep` 等文件夹改成 `内容准备` 等中文名，并改掉 `SKILL.md` 里的 `name:`。同名的旧中文目录先移到 `~/.wcskill/backups/` 再替换，结果里的 `backupDir` 就是备份位置。返回 `conflicts` 时，说明那个英文目录不属于本工具箱，按第 2 步的冲突处理，不要手动改名。Skills CLI 不支持中文 Skill 名，所以仓库保持英文名，由这一步改成中文。
 
+   脚本也会给每个工具生成一个英文名入口：比如 `wc-draft` 文件夹，里面的 `SKILL.md` 只写着转到 `写正文`。这样 `/写正文` 和 `/wc-draft` 都能叫出同一个工具。英文名入口的头部带 `wc-alias-of`，每次运行都重新生成，结果里的 `aliases` 列出生成了哪些。
+
    脚本还会把已经下架的旧工具（`写开头`、`语料整理`，以及更早的 `wc-corpus`、`wc-hook-dy`）移到同一个备份位置，结果里的 `retired` 列出移走了哪些。`SKILL.md` 里的名字对不上的同名目录属于别的来源，不会动。
 
-5. 核对命令退出状态、安装器结果和目标目录：正式清单中的每个 Skill 都已改成中文目录，`SKILL.md` 及附属文件已落盘，入口已包含更新工具，目标目录里没有残留的英文同名目录和已下架的工具，并且没有安装失败的项目。只有实际安装成功且读回一致后，才记录这次查过新版的时间（时间不是版本号），入口一天内就不会再提醒：
+5. 核对命令退出状态、安装器结果和目标目录：正式清单中的每个 Skill 都已改成中文目录，`SKILL.md` 及附属文件已落盘，入口已包含更新工具，目标目录里除了英文名入口，没有残留的英文同名目录和已下架的工具，并且没有安装失败的项目。只有实际安装成功且读回一致后，才记录这次查过新版的时间（时间不是版本号），入口一天内就不会再提醒：
 
    ```bash
    node -e 'const fs=require("node:fs"),os=require("node:os"),path=require("node:path");const dir=path.join(os.homedir(),".wcskill");fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,"last_check"),String(Math.floor(Date.now()/1000))+"\n");'

@@ -15,7 +15,7 @@ wcskill 是望川的学员内容创作工具箱，官方仓库为 https://github
 4. 安装器会备份有来源标记的旧版内容并保留其他工具及用户存档。遇到来源不明的同名目录时先核对，不要直接覆盖；只有确认属于用户授权更新的旧版 wcskill，才使用 `--replace-existing`。
 5. 读取安装结果与目标目录中的十一个 `SKILL.md`，报告实际结果；不需要试跑内容任务。提示学员新建对话使用。后续直接说“帮我更新 wcskill”。
 
-如果原始文件下载不可用，可以下载 [整套发布包](https://github.com/Rivo2026/wcskill/releases/download/v2.9.1/wcskill-workbuddy-2.9.1.zip)，解压后在含 `install.py` 的目录执行 `python3 install.py --source .`（Windows 使用 `py -3`）。
+如果原始文件下载不可用，可以下载 [整套发布包](https://github.com/Rivo2026/wcskill/releases/download/v2.10.0/wcskill-workbuddy-2.10.0.zip)，解压后在含 `install.py` 的目录执行 `python3 install.py --source .`（Windows 使用 `py -3`）。
 
 ## Codex / Claude Code
 
@@ -33,7 +33,7 @@ Claude Code 将 `--agent codex` 替换为 `--agent claude-code`。如果用户�
 node <安装目录>/wc-update/scripts/localize.mjs <安装目录>
 ```
 
-脚本同时会把已下架的旧工具（写开头、语料整理等）移到 `~/.wcskill/backups/`。改完后 Codex 用 `$内容准备`、Claude Code 用 `/内容准备` 这样的中文名调用。Skills CLI 不支持中文 Skill 名，所以仓库保持英文名，由这一步改成中文。
+脚本同时会把已下架的旧工具（写开头、语料整理等）移到 `~/.wcskill/backups/`。脚本还会生成英文名入口，所以改完后 Codex 用 `$内容准备` 或 `$wc-content-prep`、Claude Code 用 `/内容准备` 或 `/wc-content-prep` 都能调用。Skills CLI 不支持中文 Skill 名，所以仓库保持英文名，由这一步改成中文。
 
 ## 关于名称检索
 

@@ -62,6 +62,8 @@ def read_head(skill_md):
             i += 1
         if key == "metadata":
             head["handoff"] = handoff_items(block)
+            head["alias_of"] = next((part.split(":", 1)[1].strip() for part in block
+                                     if part.strip().startswith("wc-alias-of:")), "")
         elif value in BLOCK_MARKS:
             head[key] = " ".join(part.strip() for part in block if part.strip())
         else:
@@ -99,6 +101,8 @@ def locate(install_name, name, search, notes):
             if not skill_md.is_file():
                 continue
             head = read_head(skill_md)
+            if head and head.get("alias_of"):
+                continue  # 英文名入口只是转到中文目录，不算一份副本
             if not head or head.get("name") != folder_name:
                 notes.append(f"{folder} 的 SKILL.md 里写的名字和文件夹不一样，跳过")
                 continue

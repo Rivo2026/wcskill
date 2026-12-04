@@ -141,6 +141,32 @@ class LocalizeTests(unittest.TestCase):
             self.assertTrue((target / "语料整理/SKILL.md").is_file())
             self.assertTrue((target / "内容准备/SKILL.md").is_file())
 
+    def test_english_aliases_point_to_chinese_folders_and_survive_updates(self):
+        with tempfile.TemporaryDirectory() as temp:
+            temp = Path(temp)
+            target = temp / "skills"
+            shutil.copytree(SKILLS, target)
+            localize = ["node", str(target / "wc-update/scripts/localize.mjs"), str(target), "--backup-dir", str(temp / "backup")]
+            first = json.loads(subprocess.run(localize, capture_output=True, text=True, check=True).stdout)
+            self.assertEqual(len(first["aliases"]), len(official()) + 1)
+            alias = (target / "wc-draft/SKILL.md").read_text(encoding="utf-8")
+            self.assertIn("name: wc-draft\n", alias)
+            self.assertIn("disable-model-invocation: true\n", alias)
+            self.assertIn("wc-alias-of: 写正文\n", alias)
+            self.assertIn("../写正文/SKILL.md", alias)
+            # A second run (e.g. the next update without a fresh install) keeps the real tool in place.
+            before = (target / "写正文/SKILL.md").read_text(encoding="utf-8")
+            localize[1] = str(target / "更新工具箱/scripts/localize.mjs")
+            second = json.loads(subprocess.run(localize, capture_output=True, text=True, check=True).stdout)
+            self.assertEqual(second["renamed"], [])
+            self.assertEqual(second["backedUp"], [])
+            self.assertEqual((target / "写正文/SKILL.md").read_text(encoding="utf-8"), before)
+            # The finder ignores aliases instead of reporting them as a second copy.
+            found = json.loads(run(target / "望川工具箱/scripts/list_skills.py", home=temp / "home").stdout)
+            self.assertEqual(found["missing"], [])
+            self.assertEqual(found["warnings"], [])
+            self.assertTrue(all(not s["source"].endswith(s["install_name"]) for s in found["skills"]))
+
 
 if __name__ == "__main__":
     unittest.main()

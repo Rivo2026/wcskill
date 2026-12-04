@@ -16,7 +16,7 @@ description: |
 每次进入本 Skill，先运行：
 
 ```bash
-python3 "<入口目录>/scripts/check_update.py" 2.9.1
+python3 "<入口目录>/scripts/check_update.py" 2.10.0
 ```
 
 - 脚本打印了内容：原样贴在这次回复的末尾，单独起一段，开头加「🔔 」。
@@ -92,9 +92,13 @@ python3 "<入口目录>/scripts/list_skills.py"
 
 ## 调用方式
 
-Codex 中用 `$内容准备` 这样的中文名调用，Claude Code 中用 `/内容准备`。WorkBuddy 等用英文安装名的客户端，按 `references/official-skills.txt` 对应，总入口的安装名是 `wc`。直接用中文说任务也可以。
+每个工具有三种叫法：
 
-只说了 `/望川工具箱`、没有任务时，回复：
+- 中文名：Claude Code 中 `/内容准备`，Codex 中 `$内容准备`。
+- 英文名：Claude Code 中 `/wc-content-prep`，Codex 中 `$wc-content-prep`；入口是 `/wc`、`$wc`。中英文对照见 `references/official-skills.txt`，WorkBuddy 里显示的就是英文名。
+- 不记得名字：直接说要干什么，比如「帮我看看这条能不能发」。按「找到装好的工具」拿到的说明和「接手 → 交出」字段，选作用最接近的工具；两个都说得通时，说清区别请学员挑。
+
+只说了 `/望川工具箱` 或 `/wc`、没有任务时，回复：
 
 > 把你现在想做的事直接发来：一个想法、一段素材、一篇初稿、一条准备发的视频文案，或者一个想研究的问题都可以。不用先选工具，我来判断从哪一步开始。
 >

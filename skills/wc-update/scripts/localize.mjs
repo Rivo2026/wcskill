@@ -44,6 +44,34 @@ function parseArgs(argv) {
 
 const exists = (p) => { try { fs.lstatSync(p); return true; } catch { return false; } };
 
+// An alias is a tiny English-named skill that sends /wc-draft or $wc-draft to the Chinese folder.
+// It is generated here and rewritten on every run; its frontmatter carries `wc-alias-of`.
+function isAlias(folder) {
+  try {
+    const front = fs.readFileSync(path.join(folder, "SKILL.md"), "utf8").match(/^---\r?\n([\s\S]*?)\r?\n---/);
+    return Boolean(front && /^\s+wc-alias-of:/m.test(front[1]));
+  } catch { return false; }
+}
+
+function aliasText(en, zh) {
+  return [
+    "---",
+    `name: ${en}`,
+    `description: 「${zh}」的英文名入口。用户输入 /${en} 或 $${en} 时使用，按「${zh}」的流程做。`,
+    "disable-model-invocation: true",
+    "metadata:",
+    `  wc-alias-of: ${zh}`,
+    "---",
+    "",
+    `# ${en} → ${zh}`,
+    "",
+    `这是「${zh}」的英文名入口，由改名脚本生成，每次更新都会重新生成，不要在这里改内容。`,
+    "",
+    `读取同级目录里 \`${zh}/SKILL.md\` 的全文（相对本文件是 \`../${zh}/SKILL.md\`），按它的流程、要求和交付格式做；\`${zh}\` 文件夹就是它说的所在目录。用户在 \`/${en}\` 后面写的内容，原样当作给「${zh}」的输入。`,
+    "",
+  ].join("\n");
+}
+
 function realOf(p) {
   if (!fs.lstatSync(p).isSymbolicLink()) return p;
   try { return fs.realpathSync(p); } catch { return null; }
@@ -87,7 +115,7 @@ function main() {
   if (!fs.statSync(dir).isDirectory()) throw new Error(`Not a directory: ${dir}`);
   const stamp = new Date().toISOString().replace(/[:.]/g, "-");
   const backupDir = path.resolve(args.backupDir || path.join(os.homedir(), ".wcskill", "backups", `${stamp}-localize`));
-  const result = { dir, backupDir: null, renamed: [], backedUp: [], retired: [], skipped: [], conflicts: [] };
+  const result = { dir, backupDir: null, renamed: [], backedUp: [], retired: [], aliases: [], skipped: [], conflicts: [] };
 
   for (const [en, zh] of NAMES) {
     const src = path.join(dir, en);
@@ -95,6 +123,7 @@ function main() {
     if (!exists(src)) { result.skipped.push(en); continue; }
     const real = realOf(src);
     if (!real) { result.conflicts.push({ folder: src, reason: "broken symlink" }); continue; }
+    if (isAlias(real)) continue;
     if (declaredName(real) !== en) { result.conflicts.push({ folder: src, reason: "SKILL.md name does not match" }); continue; }
     if (args.dryRun) { result.renamed.push({ from: en, to: zh }); continue; }
 
@@ -128,6 +157,20 @@ function main() {
       }
       result.retired.push(folder);
     }
+  }
+
+  for (const [en, zh] of NAMES) {
+    const target = path.join(dir, zh);
+    const alias = path.join(dir, en);
+    const realTarget = exists(target) ? realOf(target) : null;
+    if (!realTarget || declaredName(realTarget) !== zh) continue;
+    // A real English folder left behind (a conflict, or a dry run) is never turned into an alias.
+    if (exists(alias) && !(fs.lstatSync(alias).isDirectory() && isAlias(alias))) continue;
+    if (!args.dryRun) {
+      fs.mkdirSync(alias, { recursive: true });
+      fs.writeFileSync(path.join(alias, "SKILL.md"), aliasText(en, zh), "utf8");
+    }
+    result.aliases.push(en);
   }
 
   console.log(JSON.stringify(result, null, 2));
