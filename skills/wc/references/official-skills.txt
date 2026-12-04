@@ -1,0 +1,11 @@
+# wcskill 正式工具名单：安装名<Tab>中文名。不含入口 wc。新增、下架、改名工具时同步改这里。
+wc-content-prep	内容准备
+wc-author-voice	作者画像
+wc-draft	写正文
+wc-check	全稿检查
+wc-redline	红线检查
+wc-dy-hook	抖音开头
+wc-xhs-title	小红书标题
+wc-research	思想家圆桌
+wc-position	人设定位
+wc-update	更新工具箱

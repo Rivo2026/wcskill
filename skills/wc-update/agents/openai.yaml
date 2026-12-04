@@ -1,0 +1,4 @@
+interface:
+  display_name: "更新工具箱"
+  short_description: "一句话更新望川工具箱，备份本地修改并保留用户存档与其他 Skill"
+  default_prompt: "用 $更新工具箱 把 wcskill 换成 GitHub 上的最新版，本机存档和其他 Skill 不动。"
