@@ -62,8 +62,8 @@ def build(output):
         shutil.copy2(ROOT / "LICENSE", market / "LICENSE.md")
         entry = (ROOT / "scripts/templates/skillhub-entry.md").read_text(encoding="utf-8")
         _, front, body = entry.split("---", 2)
-        fields = {"description_zh": "望川内容创作工具箱：内容准备、作者思维提取、口播写作、全稿检查、红线检查、抖音开头、小红书标题、研究、人设定位与更新，整套安装。",
-                  "description_en": "Wangchuan's complete toolkit for content preparation, author analysis, script drafting, review, platform rule checks, Douyin hooks, Xiaohongshu titles, research, positioning and updates.",
+        fields = {"description_zh": "望川内容创作工具箱：内容准备、作者思维提取、口播写作、爆款框架提取与仿照写稿、全稿检查、红线检查、抖音开头、小红书标题、研究、人设定位与更新，整套安装。",
+                  "description_en": "Wangchuan's complete toolkit for content preparation, author analysis, script drafting, viral-script framework extraction, review, platform rule checks, Douyin hooks, Xiaohongshu titles, research, positioning and updates.",
                   "version": version, "author": "望川"}
         extra = "\n".join(f"{key}: {json.dumps(value, ensure_ascii=False)}" for key, value in fields.items())
         (market / "SKILL.md").write_text("---\n" + front.strip() + "\n" + extra + "\n---" + body, encoding="utf-8")

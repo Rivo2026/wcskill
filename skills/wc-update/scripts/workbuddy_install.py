@@ -26,6 +26,7 @@ DESCRIPTIONS = {
     "wc-redline": ("发布前检查短视频和图文的违规、限流风险，需要时写视频声明卡片。", "Check short videos and posts for platform rule risks before publishing; draft on-screen disclaimers when needed."),
     "wc-content-prep": ("整理内容素材并通过讨论形成有依据的写作判断。", "Prepare content material and develop evidence-based writing decisions."),
     "wc-draft": ("根据材料和确认的框架撰写完整口播正文。", "Draft a complete spoken script from supplied material and an approved framework."),
+    "wc-framework": ("提取爆款口播的写作框架，确认选题和人群后照框架写自己的口播稿。", "Extract the writing framework of a viral spoken script, confirm topic and audience, then write your own script with it."),
     "wc-dy-hook": ("从对标内容提炼并生成抖音短视频开头。", "Analyze reference videos and generate Douyin opening hooks."),
     "wc-xhs-title": ("根据话题和受众生成小红书标题。", "Generate Xiaohongshu titles for a topic and audience."),
     "wc-research": ("组织思想家模拟圆桌，研究问题并持续学习。", "Research questions through simulated interdisciplinary discussions."),

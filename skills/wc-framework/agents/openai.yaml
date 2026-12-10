@@ -1,0 +1,4 @@
+interface:
+  display_name: "框架提取"
+  short_description: "提取爆款口播的写作框架，确认选题和人群后，照框架写自己的口播稿"
+  default_prompt: "使用 $框架提取，先拆解这条爆款的写作框架，跟我确认选题、对谁说和人群宽度，再照框架写我的口播稿。"

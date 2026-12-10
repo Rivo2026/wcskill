@@ -1,5 +1,5 @@
 {
-  "version": "2.10.0",
-  "notice": "英文名也能叫了：/写正文 和 /wc-draft 都行；不记得名字，直接跟 /望川工具箱 说要干什么。",
+  "version": "2.11.0",
+  "notice": "新工具框架提取：拆出爆款的写作框架，确认选题和人群后，照着写你自己的口播稿。",
   "details_url": "https://github.com/Rivo2026/wcskill/commits/main"
 }

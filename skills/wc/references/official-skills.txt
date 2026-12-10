@@ -2,6 +2,7 @@
 wc-content-prep	内容准备
 wc-author-voice	作者画像
 wc-draft	写正文
+wc-framework	框架提取
 wc-check	全稿检查
 wc-redline	红线检查
 wc-dy-hook	抖音开头
