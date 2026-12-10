@@ -12,6 +12,7 @@ const NAMES = [
   ["wc-author-voice", "作者画像"],
   ["wc-draft", "写正文"],
   ["wc-framework", "框架提取"],
+  ["wc-pattern", "文本共性分析"],
   ["wc-check", "全稿检查"],
   ["wc-redline", "红线检查"],
   ["wc-dy-hook", "抖音开头"],

@@ -1,0 +1,4 @@
+interface:
+  display_name: "文本共性分析"
+  short_description: "分析多篇爆款的全文共性，提炼作者母版和文风指纹，再用母版改写自己的文章"
+  default_prompt: "使用 $文本共性分析，分析我发来的这几篇爆款文案，提炼共性规律、文案母版和文风指纹。"

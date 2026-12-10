@@ -1,5 +1,5 @@
 {
-  "version": "2.11.0",
-  "notice": "新工具框架提取：拆出爆款的写作框架，确认选题和人群后，照着写你自己的口播稿。",
+  "version": "2.12.0",
+  "notice": "新工具文本共性分析：发来几篇爆款，提炼共性、作者母版和文风指纹，还能照母版改你的稿。",
   "details_url": "https://github.com/Rivo2026/wcskill/commits/main"
 }
